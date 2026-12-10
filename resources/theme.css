@@ -6,7 +6,7 @@ div[wire\:partial="schema-component::form.top_navigation"] {
 }
 
 /* Hide stock Filament footer */
-footer:has(a[href*="pelican.dev/docs/#core-team"]) {
+footer:has(a[href*="pelican.dev/docs/contributors/#core-team"]) {
   display: none !important;
 }
 
