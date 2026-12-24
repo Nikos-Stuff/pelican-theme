@@ -1049,6 +1049,124 @@ body,
 
 /* ═══ 18. Convert form cards to a table — startup server variables, settings fieldsets ═══ */
 
+/* ═══ Signed-in Devices — denser session cards ═══ */
+
+/* Let this repeater use the responsive card grid again */
+.fi-section:has([wire\:partial="schema-component::form.sessions"])
+  .fi-fo-repeater
+  .fi-fo-repeater-items {
+  display: grid !important;
+  grid-template-columns: repeat(1, minmax(0, 1fr)) !important;
+  gap: 0.5rem !important;
+  border: 0 !important;
+  background: transparent !important;
+  border-radius: 0 !important;
+}
+
+@media (min-width: 768px) {
+  .fi-section:has([wire\:partial="schema-component::form.sessions"])
+    .fi-fo-repeater
+    .fi-fo-repeater-items {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (min-width: 1536px) {
+  .fi-section:has([wire\:partial="schema-component::form.sessions"])
+    .fi-fo-repeater
+    .fi-fo-repeater-items {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+}
+
+/* Each device as a compact card */
+.fi-section:has([wire\:partial="schema-component::form.sessions"])
+  .fi-fo-repeater-item {
+  border: 1px solid #dfe2e7 !important;
+  border-radius: 6px !important;
+  background: #ffffff !important;
+  overflow: hidden;
+}
+
+:where(.dark)
+  .fi-section:has([wire\:partial="schema-component::form.sessions"])
+  .fi-fo-repeater-item {
+  border-color: #2c2f36 !important;
+  background: #1e2126 !important;
+}
+
+/* Header: name + badge + actions */
+.fi-section:has([wire\:partial="schema-component::form.sessions"])
+  .fi-fo-repeater-item-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.55rem 0.75rem;
+  min-height: 2.5rem;
+  background: #fafbfc;
+  border-bottom: 1px solid #eef0f3;
+}
+
+:where(.dark)
+  .fi-section:has([wire\:partial="schema-component::form.sessions"])
+  .fi-fo-repeater-item-header {
+  background: #191c21;
+  border-bottom-color: #2c2f36;
+}
+
+.fi-section:has([wire\:partial="schema-component::form.sessions"])
+  .fi-fo-repeater-item-header-label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #1b1e24;
+}
+
+:where(.dark)
+  .fi-section:has([wire\:partial="schema-component::form.sessions"])
+  .fi-fo-repeater-item-header-label {
+  color: #eef0f2;
+}
+
+/* Meta row under each device */
+.fi-section:has([wire\:partial="schema-component::form.sessions"])
+  .fi-fo-repeater-item-content {
+  padding: 0.55rem 0.75rem !important;
+}
+
+.fi-section:has([wire\:partial="schema-component::form.sessions"])
+  .fi-fo-repeater-item
+  .fi-in-text-item {
+  font-size: 0.75rem;
+  color: #7c828c;
+}
+
+:where(.dark)
+  .fi-section:has([wire\:partial="schema-component::form.sessions"])
+  .fi-fo-repeater-item
+  .fi-in-text-item {
+  color: #9ba1aa;
+}
+
+.fi-section:has([wire\:partial="schema-component::form.sessions"])
+  .fi-fo-repeater-item
+  .fi-in-text-item
+  svg {
+  width: 0.9rem;
+  height: 0.9rem;
+  opacity: 0.75;
+}
+
+/* Keep action icons tight */
+.fi-section:has([wire\:partial="schema-component::form.sessions"])
+  .fi-fo-repeater-item-header-end-actions
+  .fi-icon-btn {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+/* --  */
+
 .fi-fo-repeater,
 .fi-fieldset {
   --hl-key: 22%;
